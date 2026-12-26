@@ -259,7 +259,7 @@ vendor/etc/mtu-conf.xml|0f17947b42293684e25db2cf97027c7deed66a31
 vendor/etc/pdpcnt-conf.xml|914a3ec45c2f82cca4355b4736e617e1ee644fbe
 vendor/lib/libengmode_client.so|38b95cf93d0c1f497e1d8a6370e53b903bb03510
 vendor/lib/libril.so|3e64e6fa4078d892d2c83b21edd1632bcf7fd827
-vendor/lib/libsec-ril-dsds.so|1bf5ba8954f7d0b8fc13b71aa4df7aa0bb0fa5ae
+vendor/lib64/libsec-ril-dsds.so|bc62d7610dc6b5140e7f4ca0af2a6ce9e4162397
 vendor/lib/libsec-ril.so|5888ae1363fdb0ba5ec9e02df0cd1a12d64e6184
 vendor/lib/libsec_semRil.so|0e098bc1099a8cb466e29b2918c8968d214fb56c
 vendor/lib/libsecnativefeature.so|268dfdbb80196ac0d16abcce9109f87518753361
