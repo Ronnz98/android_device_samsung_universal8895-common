@@ -83,6 +83,7 @@ PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 PRODUCT_PACKAGES += \
     camera.universal8895 \
     idev0_shim \
+    libcamera_compat \
     android.hardware.camera.provider@2.5-service
 
 # Camera configurations
