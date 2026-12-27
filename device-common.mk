@@ -84,7 +84,6 @@ PRODUCT_PACKAGES += \
     camera.universal8895 \
     idev0_shim \
     libcamera_compat \
-    libstdc++_vendor \
     libsensorndkbridge \
     android.hardware.camera.provider@2.5-service
 
