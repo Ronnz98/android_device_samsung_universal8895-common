@@ -142,7 +142,7 @@
 #/dev/s5p-smem             0660   drm        drmrpc
 
 #temporary
-/data/modem.bin           0400   radio      system
+#/data/modem.bin           0400   radio      system
 
 # Modem Interface
 /dev/block/platform/11120000.ufs/by-name/RADIO	0660   system     radio
@@ -184,7 +184,7 @@
 /dev/iio:device*          0660   system		system
 /sys/devices/platform/108c0000.spi/spi_master/spi10/spi10.0/iio:device*    buffer/enable       0660    system    system
 /sys/devices/platform/108c0000.spi/spi_master/spi10/spi10.0/iio:device*    buffer/length       0660    system    system
-/sys/bus/iio/devices/iio:device*    0664   system     radio
+#/sys/bus/iio/devices/iio:device*    0664   system     radio
 /sys/bus/iio/devices/iio:device*	poll_delay	0660	system	system
 
 # Broadcom Sensorhub Bridge Driver
