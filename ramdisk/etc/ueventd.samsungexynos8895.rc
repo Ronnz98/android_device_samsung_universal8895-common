@@ -233,3 +233,8 @@
 
 # Reactivation lock
 /dev/block/platform/11120000.ufs/by-name/STEADY    0660    system    system
+
+# Hardware Random Generator
+/dev/hw_random            0440   root       system
+/dev/hwrng                0440   root       system
+
