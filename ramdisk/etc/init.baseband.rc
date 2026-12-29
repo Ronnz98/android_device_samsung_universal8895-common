@@ -30,15 +30,8 @@ on fs
     chown radio radio /data/log/err
 
 # SS/DS configuration
-on property:ro.telephony.sim_slots.count=*
-    write /sys/module/modem_ctrl_ss310ap/parameters/ds_detect ${ro.telephony.sim_slots.count}
-    setprop ro.vendor.multisim.simslotcount ${ro.telephony.sim_slots.count}
-
-on property:ro.multisim.simslotcount=1
-    setprop persist.radio.multisim.config ss
-
-on property:ro.multisim.simslotcount=2
-    setprop persist.radio.multisim.config dsds
+on property:ro.vendor.multisim.simslotcount=*
+    write /sys/module/modem_ctrl_ss310ap/parameters/ds_detect ${ro.vendor.multisim.simslotcount}
 
 service cpboot-daemon /vendor/bin/cbd -d -tss310 -bm -mm -P platform/11120000.ufs/by-name/RADIO -n /efs
     class main
