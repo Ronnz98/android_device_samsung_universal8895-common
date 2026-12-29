@@ -301,7 +301,8 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PACKAGES += \
     libaudioparams_shim \
     libexynoscamera_shim \
-    libexynosdisplay_shim
+    libexynosdisplay_shim \
+    libshim_audio
 
 # stagefright
 PRODUCT_PACKAGES += \
