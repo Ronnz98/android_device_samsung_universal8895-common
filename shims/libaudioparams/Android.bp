@@ -14,11 +14,9 @@
 // limitations under the License.
 
 cc_library_shared {
-    name: "libaudioparams_shim",
-    srcs: ["audioparams.cpp"],
-    shared_libs: [
-        "libbase",
-        "libcutils",
-    ],
+    name: "libshim_audio",
+    srcs: ["shim_audio.c"],
+    shared_libs: ["libtinyalsa"],
     vendor: true,
+    compile_multilib: "both",
 }
