@@ -2,3 +2,9 @@ allow lhd sysfs_virtual:dir search;
 allow lhd sysfs_virtual:file rw_file_perms;
 allow lhd sysfs_virtual:lnk_file read;
 allow lhd efs_file:dir search;
+
+allow lhd fwmarkd_socket:sock_file write;
+allow lhd netd:unix_stream_socket connectto;
+binder_call(lhd, servicemanager)
+allow lhd system_suspend_hwservice:hwservice_manager find;
+dontaudit lhd system_data_file:dir search;
