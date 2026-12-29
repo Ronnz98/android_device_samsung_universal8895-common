@@ -92,7 +92,7 @@ on post-fs
     # make fsdbg on /dev for filesystem debug info.
     mkdir /dev/fsdbg 0775 root system
 
-    start scs
+    # start scs
 
 on late-fs
     chown system log /data/log/remaining_olog
@@ -102,7 +102,7 @@ on post-fs-data
     # KNOX_NAP
     chmod 0660 /dev/ncm_dev
     chown system system /dev/ncm_dev
-	
+    
     chown system radio /efs
     chmod 0771 /efs
     restorecon /efs
@@ -119,11 +119,11 @@ on post-fs-data
     chown system system /keydata
     chmod 0771 /keydata
     restorecon /keydata
-	
+    
     chown system system /keyrefuge
     chmod 0771 /keyrefuge
     restorecon /keyrefuge
-	
+    
 # [ SEC_SELINUX_PORTING_COMMON
     # sec_efs_file
     mkdir /efs/sec_efs 0775 radio system
@@ -144,13 +144,13 @@ on post-fs-data
     chmod 0660 /dev/android_ssusbcon
 
     # start icd before vold
-    start icd
+    # start icd
 
     # Stork Daemon socket
     mkdir /dev/socket/stork 0770 system system
 
     # Start Stork Daemon
-    start storkd
+    # start storkd
 
     # VaultKeeper socket
     mkdir /dev/socket/vaultkeeper 0770 system system
@@ -158,16 +158,16 @@ on post-fs-data
     chmod 0770 /dev/socket/vaultkeeper
 
     #start VaultKeeper
-    start vaultkeeper
+    # start vaultkeeper
 
     #start VaultKeeper_HAL
-    start vaultkeeper_hal
+    # start vaultkeeper_hal
 
     #start CASS
-    start cass
+    # start cass
 
     # CAS key data
-    mkdir /data/.cas 0771
+    mkdir /data/.cas 0771 media system encryption=Require
     chown media system /data/.cas
     chmod 0771 /data/.cas
 
@@ -182,7 +182,7 @@ on post-fs-data
     chmod 0660 /efs/lpm/lpm_info.log
 
     # Fix the access permissions and group ownership for 'bt_config.conf'
-    mkdir /data/log 0775 system log
+    mkdir /data/log 0775 system log encryption=Require
     mkdir /data/log/bt 0770 bluetooth bluetooth
 
     #lpnetConfig AppSync
@@ -190,7 +190,7 @@ on post-fs-data
 
     # [ Wi-Fi init
     # Create directory for hostapd
-    mkdir /data/hostapd 0770 system wifi
+    mkdir /data/hostapd 0770 system wifi encryption=Require
 
     # give system access to wpa_supplicant.conf for backup and restore
     mkdir /data/misc/wifi 0770 wifi system
@@ -204,7 +204,7 @@ on post-fs-data
     chown system system /sys/kernel/ipv4/tcp_delack_seg
 
     # Wi-Fi temporary log Directory for Android Global DE policy
-    mkdir /data/wifi/ 0770 system root
+    mkdir /data/wifi/ 0770 system root encryption=Require
 
     # for WIFI Antenna
     write /data/misc/conn/.wificable.info E
@@ -214,7 +214,7 @@ on post-fs-data
 # [ SEC_PRODUCT_FEATURE_SECURITY_SUPPORT_FIVE
     mkdir /data/misc/integrity 0775 system system
 # ] SEC_PRODUCT_FEATURE_SECURITY_SUPPORT_FIVE
-	
+    
 # [ SEC_SELINUX_PORTING_COMMON
     mkdir /data/misc/audit 0775 system system
     chown system system /data/misc/audit/audit.log
@@ -224,12 +224,12 @@ on post-fs-data
     mkdir /data/misc/arcounter 0700 system system
 
     # start auditd
-    start auditd
+    # start auditd
 # ] SEC_SELINUX_PORTING_COMMON
 
 # [ SEC_AASA_ASKS_PORTING
     # Seperate location for storing security policy files on data
-    mkdir /data/security 0701 system system
+    mkdir /data/security 0701 system system encryption=Require
 # ] SEC_AASA_ASKS_PORTING
 
     # create mediacodec folder
@@ -239,7 +239,7 @@ on post-fs-data
     # mkdir /efs/pfw_data 0760 spay spay
 
     # Linux On Dex
-    mkdir /data/lxd 0770 root 
+    mkdir /data/lxd 0770 root root encryption=Require
 
     # MST/NFC Switch
     # chown spay system /dev/mst_ctrl
@@ -258,14 +258,14 @@ on post-fs-data
     chmod 0444 /sys/class/mstldo/mst_drv/support
 
     # Downloadable Filter
-    mkdir /data/DownFilters       0775 system system
+    mkdir /data/DownFilters       0775 system system encryption=Require
     mkdir /data/DownFilters/Lib   0775 system system
     mkdir /data/DownFilters/Lib64 0775 system system
     mkdir /data/DownFilters/Res   0775 system system
     mkdir /data/DownFilters/Tex   0775 system system
 
     # Open Theme
-    mkdir /data/overlays 0745 system system
+    mkdir /data/overlays 0745 system system encryption=Require
 
     # NFC: create /efs/sec_efs/nfc and /efs/nfc for nv storage
     mkdir /efs/sec_efs/nfc 0700 nfc nfc
@@ -275,20 +275,20 @@ on post-fs-data
     mkdir /data/vendor/nfc 0770 nfc nfc
 
     # TAD
-    mkdir /data/tad 0770 system system
+    mkdir /data/tad 0770 system system encryption=Require
 
     # FIDO
-    mkdir /data/.fido 0700 system system
+    mkdir /data/.fido 0700 system system encryption=Require
 
     # Samsung font
-    mkdir /data/app_fonts 0775 system system
+    mkdir /data/app_fonts 0775 system system encryption=Require
 
 # [ SEC_SELINUX_PORTING_COMMON
-    exec u:r:vendor_init:s0 root root -- /vendor/bin/toybox_vendor restorecon -RF /efs
-    exec u:r:vendor_init:s0 root root -- /vendor/bin/toybox_vendor restorecon -RF /cpefs
-    exec u:r:vendor_init:s0 root root -- /vendor/bin/toybox_vendor restorecon -RF /mnt/vendor/efs
-    exec u:r:vendor_init:s0 root root -- /vendor/bin/toybox_vendor restorecon -RF /mnt/vendor/cpefs
-    exec u:r:vendor_init:s0 root root -- /vendor/bin/toybox_vendor restorecon -RF /sec_efs
+    restorecon_recursive /efs
+    restorecon_recursive /cpefs
+    restorecon_recursive /mnt/vendor/efs
+    restorecon_recursive /mnt/vendor/cpefs
+    restorecon_recursive /sec_efs
     restorecon_recursive /carrier
     restorecon /sys/kernel/debug/tracing/trace_marker
 # ] SEC_SELINUX_PORTING_COMMON
@@ -312,7 +312,7 @@ on post-fs-data
     restorecon_recursive /data/vendor/biometrics
 
     # snap gpu kernel
-    mkdir /data/snap 0755 cameraserver cameraserver
+    mkdir /data/snap 0755 cameraserver cameraserver encryption=Require
     copy /vendor/etc/snap_gpu_kernel_32.bin /data/snap/snap_gpu_kernel_32.bin
     copy /vendor/etc/snap_gpu_kernel_64.bin /data/snap/snap_gpu_kernel_64.bin
     chown cameraserver cameraserver /data/snap/snap_gpu_kernel_32.bin
@@ -1003,8 +1003,8 @@ on property:vold.decrypt=trigger_reset_main
     start vendor.hwcomposer-2-2
     start surfaceflinger
 
-on property:vold.decrypt=trigger_load_persist_props
-    start scs
+#on property:vold.decrypt=trigger_load_persist_props
+#    start scs
 
 on property:vold.decrypt=trigger_post_fs_data
     trigger post-fs-data
@@ -1031,61 +1031,61 @@ service lpm /system/bin/lpm
 
 
 # [ SEC_SELINUX_PORTING_COMMON
-service auditd /system/bin/auditd -k
-    class main
-    seclabel u:r:auditd:s0
-    disabled
-    oneshot
+#service auditd /system/bin/auditd -k
+#    class main
+#    seclabel u:r:auditd:s0
+#    disabled
+#    oneshot
 # ] SEC_SELINUX_PORTING_COMMON
 
 # sem_daemon
-service sem_daemon /system/bin/sem_daemon
-    class core
-    user system
-    group system nfc
-    disabled
+#service sem_daemon /system/bin/sem_daemon
+#    class core
+#    user system
+#    group system nfc
+#    disabled
 
-on property:sys.boot_completed=1
-    setprop security.semdaemonfinish 0
-    start sem_daemon
+#on property:sys.boot_completed=1
+#    setprop security.semdaemonfinish 0
+#    start sem_daemon
 
-on property:security.semdaemonfinish=1
-    stop sem_daemon
+#on property:security.semdaemonfinish=1
+#    stop sem_daemon
 
-service scs /system/bin/scs
-    class main
-    user root
-    group root
-    oneshot
-    disabled
+#service scs /system/bin/scs
+#    class main
+#    user root
+#    group root
+#    oneshot
+#    disabled
 
 # Stork Daemon
-service storkd /system/bin/storkd
-    user system
-    group system
-    disabled
+#service storkd /system/bin/storkd
+#    user system
+#    group system
+#    disabled
 
 # Barnswallow Daemon
-service bsd /system/bin/bsd
-    user system
-    group system
-    oneshot
-    disabled
+#service bsd /system/bin/bsd
+#    user system
+#    group system
+#    oneshot
+#    disabled
 
-on property:sys.boot_completed=1
-    start bsd
-
-# icd
-service icd /vendor/bin/icd
-    class main
-    user system
-    group system log
-    disabled
-    oneshot
+#on property:sys.boot_completed=1
+#    start bsd
 
 # icd
-on property:init.svc.media=restarting
-    start icd
+#service icd /vendor/bin/icd
+#    class main
+#    user system
+#    group system log
+#    disabled
+#    oneshot
+
+# icd
+#on property:init.svc.media=restarting
+#    start icd
 
 # strongSwan VPN
 service charon /system/bin/charon
@@ -1100,56 +1100,56 @@ service charon /system/bin/charon
 
 
 # VaultKeeper
-service vaultkeeper /system/bin/vaultkeeperd
-    class core
-    user system
-    group system
-    disabled
+#service vaultkeeper /system/bin/vaultkeeperd
+#    class core
+#    user system
+#    group system
+#    disabled
 
 # CASS
-service cass /system/bin/cass
-    class core
-    user system
-    group radio wakelock
-    capabilities BLOCK_SUSPEND
-    disabled
+#service cass /system/bin/cass
+#    class core
+#    user system
+#    group radio wakelock
+#    capabilities BLOCK_SUSPEND
+#    disabled
 
 #artimer
-service artimer /system/bin/tlc_server ARTIMER
-    class main
-    user system
-    group system
-    oneshot
+#service artimer /system/bin/tlc_server ARTIMER
+#    class main
+#    user system
+#    group system
+#    oneshot
 
 # esecomm
-service esecomm /system/bin/tlc_server ESECOMM
-    user system
-    group system
-    disabled
+#service esecomm /system/bin/tlc_server ESECOMM
+#    user system
+#    group system
+#    disabled
 
-on property:security.ucm_ese_applet_installed=1
-    start esecomm
-    setprop security.ucm_ese_applet_installed 0
+#on property:security.ucm_ese_applet_installed=1
+#    start esecomm
+#    setprop security.ucm_ese_applet_installed 0
 
 # [ Wi-Fi init
-service wlandutservice /system/bin/wlandutservice
-    class main
-    user system
-    group system wifi net_raw net_admin inet
-    disabled
-    oneshot
+#service wlandutservice /system/bin/wlandutservice
+#    class main
+#    user system
+#    group system wifi net_raw net_admin inet
+#    disabled
+#    oneshot
 # ] Wi-Fi init
 
 # IO stats Deamon
-service iod /system/bin/iod
-    user system
-    group shell
-    class main
-    oneshot
-    disabled
+#service iod /system/bin/iod
+#    user system
+#    group shell
+#    class main
+#    oneshot
+#    disabled
 
-on property:sys.boot_completed=1
-    start iod
+#on property:sys.boot_completed=1
+#    start iod
 
 # Pageboostd
 on property:sys.boot_completed=1
@@ -1159,83 +1159,83 @@ on property:sys.boot_completed=1
     mkdir /data/vendor/log/hwc 0771 system graphics
 
 ## Filesystem defragment daemon
-service defrag_service /system/bin/idledefrag
-    user root
-    group root
-    oneshot
-    disabled
+#service defrag_service /system/bin/idledefrag
+#    user root
+#    group root
+#    oneshot
+#    disabled
 
-on property:vold.should_defrag=1
-    start defrag_service
+#on property:vold.should_defrag=1
+#    start defrag_service
 
 ## SecProductFeature_KNOX.SEC_PRODUCT_FEATURE_KNOX_SUPPORT_MDM{
 ## EDM AuditLog
-service edmaudit /system/bin/edmaudit
-    class main
-    user system
-    group system
-    capabilities SYSLOG
-    disabled
+#service edmaudit /system/bin/edmaudit
+#    class main
+#    user system
+#    group system
+#    capabilities SYSLOG
+#    disabled
 
-on property:security.edmaudit=true
-    start edmaudit
+#on property:security.edmaudit=true
+#    start edmaudit
 
-on property:security.edmaudit=false
-    stop edmaudit
+#on property:security.edmaudit=false
+#    stop edmaudit
 ## } SecProductFeature_KNOX.SEC_PRODUCT_FEATURE_KNOX_SUPPORT_MDM
 
 # knox_changer service
 # UCM ODE mode
-service ucs_enable /sbin/knox_changer -u
-    class main
-    seclabel u:r:kapd:s0
-    disabled
-    oneshot
+#service ucs_enable /sbin/knox_changer -u
+#    class main
+#    seclabel u:r:kapd:s0
+#    disabled
+#    oneshot
 
-service ucs_disable /sbin/knox_changer -v
-    class main
-    seclabel u:r:kapd:s0
-    disabled
-    oneshot
+#service ucs_disable /sbin/knox_changer -v
+#    class main
+#    seclabel u:r:kapd:s0
+#    disabled
+#    oneshot
 
-service ucs_reset /sbin/knox_changer -w
-    class main
-    seclabel u:r:kapd:s0
-    disabled
-    oneshot
+#service ucs_reset /sbin/knox_changer -w
+#    class main
+#    seclabel u:r:kapd:s0
+#    disabled
+#    oneshot
 
-on property:security.knox_ucs_mode=true
-    chmod 0655 /efs/sec_efs/odeConfig
-    start ucs_enable
+#on property:security.knox_ucs_mode=true
+#    chmod 0655 /efs/sec_efs/odeConfig
+#    start ucs_enable
 
-on property:security.knox_ucs_mode=false
-    chmod 0655 /efs/sec_efs/odeConfig
-    start ucs_disable
+#on property:security.knox_ucs_mode=false
+#    chmod 0655 /efs/sec_efs/odeConfig
+#    start ucs_disable
 
-on property:security.knox_ucs_mode=reset
-    chmod 0655 /efs/sec_efs/odeConfig
-    start ucs_reset
+#on property:security.knox_ucs_mode=reset
+#    chmod 0655 /efs/sec_efs/odeConfig
+#    start ucs_reset
     
-service SIDESYNC_service /system/bin/ss_conn_daemon
-    class main
-    socket ss_conn_daemon stream 0666 system system
-    user system
-    group inet net_raw
+#service SIDESYNC_service /system/bin/ss_conn_daemon
+#    class main
+#    socket ss_conn_daemon stream 0666 system system
+#    user system
+#    group inet net_raw
 
 # ccm
-service ccm /system/bin/tlc_server CCM
-    user system
-    group system
-    disabled
+#service ccm /system/bin/tlc_server CCM
+#    user system
+#    group system
+#    disabled
 
-on property:persist.security.tlc.ccm=1
-    start ccm
-    setprop persist.security.tlc.ccm 0
+#on property:persist.security.tlc.ccm=1
+#    start ccm
+#    setprop persist.security.tlc.ccm 0
 
-on property:persist.security.ccmextra=1
-    setprop persist.security.ccmextra 0
-    write /proc/sysrq-trigger "c"
+#on property:persist.security.ccmextra=1
+#    setprop persist.security.ccmextra 0
+#    write /proc/sysrq-trigger "c"
 
 # s.fan - hide carrier apps
-on property:ro.csc.sales_code=*
-    mount none /system/carrier/${ro.csc.sales_code} /system/carrier bind
+#on property:ro.csc.sales_code=*
+#    mount none /system/carrier/${ro.csc.sales_code} /system/carrier bind
