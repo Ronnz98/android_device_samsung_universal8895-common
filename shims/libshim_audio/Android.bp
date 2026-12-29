@@ -5,9 +5,3 @@ cc_library_shared {
     vendor: true,
     compile_multilib: "both",
 }
-cc_library_shared {
-    name: "libshim_audio",
-    srcs: ["shim_audio.c"],
-    shared_libs: ["libtinyalsa"],
-    vendor: true,
-}
