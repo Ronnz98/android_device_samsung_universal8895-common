@@ -28,3 +28,7 @@ allow rild hal_audio_default:file r_file_perms;
 allow rild hal_sec_radio_hwservice:hwservice_manager add;
 allow rild hal_sec_radio_bridge_hwservice:hwservice_manager add;
 allow rild hal_sec_radio_channel_hwservice:hwservice_manager add;
+allow rild hal_sec_radio_hwservice:hwservice_manager find;
+allow rild hal_sec_radio_channel_hwservice:hwservice_manager find;
+allow rild hal_sec_radio_bridge_hwservice:hwservice_manager find;
+
