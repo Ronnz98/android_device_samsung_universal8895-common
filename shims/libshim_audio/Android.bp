@@ -1,0 +1,6 @@
+cc_library_shared {
+    name: "libshim_audio",
+    srcs: ["shim_audio.c"],
+    shared_libs: ["libtinyalsa"],
+    vendor: true,
+}
