@@ -27,6 +27,8 @@ on init
     #Google FRP solution
     symlink /dev/block/platform/11120000.ufs/by-name/PERSISTENT /dev/block/persistent
 
+	symlink /dev/hwrng /dev/hw_random
+
 on post-fs
     # set RLIMIT_MEMLOCK to 64MB
     setrlimit 8 67108864 67108864
