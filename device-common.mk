@@ -250,8 +250,10 @@ PRODUCT_PACKAGES += \
     init.vendor.rilcommon.rc \
     init.samsungexynos8895.rc \
     init.samsungexynos8895.usb.rc \
-    mobicore.rc \
-    ueventd.samsungexynos8895.rc
+    mobicore.rc 
+    
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/ramdisk/etc/ueventd.samsungexynos8895.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
 # RenderScript
 PRODUCT_PACKAGES += \
