@@ -1,0 +1,2 @@
+binder_call(gpsd, servicemanager)
+allow gpsd system_suspend_hwservice:hwservice_manager find;
