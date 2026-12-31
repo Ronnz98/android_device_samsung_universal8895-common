@@ -1,3 +1,2 @@
 allow hal_lineage_fastcharge_default sysfs_virtual:dir search;
-allow hal_lineage_fastcharge_default sysfs_sec_switch:dir search;
-allow hal_lineage_fastcharge_default sysfs_sec_switch:file rw_file_perms;
+allow hal_lineage_fastcharge_default sysfs_fastcharge_writable:file rw_file_perms;
