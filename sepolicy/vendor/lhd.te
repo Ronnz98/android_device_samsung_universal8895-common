@@ -5,6 +5,10 @@ allow lhd efs_file:dir search;
 
 allow lhd fwmarkd_socket:sock_file write;
 allow lhd netd:unix_stream_socket connectto;
+
+allow lhd hal_system_suspend_service:service_manager find;
+allow netd lhd:fd use;
+
 binder_call(lhd, servicemanager)
 allow lhd system_suspend_hwservice:hwservice_manager find;
 dontaudit lhd system_data_file:dir search;
