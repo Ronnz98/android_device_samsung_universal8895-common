@@ -347,6 +347,14 @@ on boot
 # Permission for CCIC
     chown system radio /sys/class/sec/ccic/lpm_mode
     chown system radio /sys/class/sec/ccic/ccic_control_option
+
+# Permissions for Touchscreen (libperfmgr & Touch HAL)
+    chown system radio /sys/class/sec/tsp/cmd
+    chown system radio /sys/class/sec/tsp/cmd2
+    chown system system /sys/class/sec/tsp/input/enabled
+    chmod 0666 /sys/class/sec/tsp/cmd
+    chmod 0666 /sys/class/sec/tsp/cmd2
+    chmod 0664 /sys/class/sec/tsp/input/enabled
     
 # Power Meter
     chown system system /sys/class/adc_meter/s2mps17_adc/adc_ctrl1
